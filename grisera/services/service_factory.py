@@ -23,6 +23,7 @@ from grisera.registered_data.registered_data_service import RegisteredDataServic
 from grisera.scenario.scenario_service import ScenarioService
 from grisera.time_series.time_series_service import TimeSeriesService
 from grisera.file.file_service import FileService
+from grisera.search.search_service import SearchService
 
 
 class ServiceFactory():
@@ -115,5 +116,9 @@ class ServiceFactory():
     def get_file_service(self) -> FileService:
       pass
 
+    @abstractmethod
+    def get_search_service(self) -> SearchService:
+      pass
+    
     def get_additional_parameter_service(self) -> AdditionalParameterService:
       pass

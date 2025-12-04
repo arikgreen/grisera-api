@@ -96,6 +96,10 @@ from .scenario.scenario_model import *
 from .scenario.scenario_router import ScenarioRouter, router as scenario_router
 from .scenario.scenario_service import ScenarioService
 
+from .search.search_model import *
+from .search.search_router import SearchRouter, router as search_router
+from .search.search_service import SearchService
+
 from .services.service_factory import ServiceFactory
 from .services.service import Service, service as abstract_service
 from .services.not_implemented_service_factory import NotImplementedServiceFactory
