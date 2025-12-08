@@ -34,12 +34,14 @@ class SearchResultItem(BaseModel):
         Attributes:
             id (Union[int, str]): identity of the item
             dataset_id (Union[int, str]): identity of the dataset
+            dataset_name (Optional[str]): name of the dataset
             collection (str): collection where the text was found
             snippet (str): snippet of text where the search text was found
     """
 
     id: Union[int, str]
     dataset_id: Union[int, str]
+    dataset_name: Optional[str] = None
     collection: str
     snippet: str
 
