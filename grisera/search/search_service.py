@@ -1,6 +1,6 @@
-from typing import List, Union
+from typing import List, Optional, Union
 
-from grisera.search.search_model import SearchResultItem, SearchOut, SearchIn
+from grisera.search.search_model import SearchOut
 
 
 class SearchService:
@@ -9,20 +9,25 @@ class SearchService:
 
     """
 
-    def search_text_in_datasets(self, dataset_ids: List[Union[int, str]], text: str, areas: List[str], limit: int = 10, offset: int = 0):
+    def search_text_in_datasets(
+        self,
+        dataset_ids: List[Union[int, str]],
+        collections: Optional[List[str]],
+        text: Optional[str],
+        page: int = 1,
+        limit: int = 10,
+    ) -> SearchOut:
         """
-        Search text in given datasets
+        Search text in given datasets and collections
 
         Args:
-            dataset_ids (List[Union[int, str]]): identity of datasets
-            text (str): text to search for
-            areas (List[str]): areas to search in
-            limit (int): limit number of results
-            offset (int): offset of results
+            dataset_ids (List[Union[int, str]]): Datasets to search in
+            collections (Optional[List[str]]): Specific collections to query
+            text (Optional[str]): Search query
+            page (int): Page number
+            limit (int): Number of items per page
 
         Returns:
-            Result of request as list of search results
+            SearchOut: Object containing search results and pagination metadata
         """
         raise Exception("search_text_in_datasets not implemented yet")
-
-    

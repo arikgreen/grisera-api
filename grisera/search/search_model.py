@@ -1,7 +1,6 @@
 from datetime import date
-from typing import Optional, List, Union
-
-from pydantic import BaseModel
+from typing import List, Optional, Union
+from pydantic import BaseModel, Field
 
 from grisera.models.importable_model import ImportableModel
 
@@ -14,18 +13,18 @@ class SearchIn(ImportableModel):
         Model of search to acquire from client
 
         Attributes:
-            dataset_ids (List[Union[int, str]]): identity of datasets
-            text (str): text to search for
-            areas (List[str]): areas to search in
-            limit (Optional[int]): limit number of results
-            offset (Optional[int]): offset of results
+            dataset_ids (List[Union[int, str]]): Identity of datasets
+            text (Optional[str]): Text to search for
+            collections (Optional[List[str]]): Collections to search in (searches all if not provided)
+            page (int): Page number
+            limit (int): Limit number of results on page
     """
 
     dataset_ids: List[Union[int, str]]
     text: str
-    areas: List[str]
-    limit: Optional[int] = 10
-    offset: Optional[int] = 0
+    collections: Optional[List[str]] = None
+    page: int = Field(1, ge=1, description="Numer strony")
+    limit: int = Field(10, ge=1, le=100, description="Liczba wyników na stronę")
 
 
 class SearchResultItem(BaseModel):
@@ -35,13 +34,13 @@ class SearchResultItem(BaseModel):
         Attributes:
             id (Union[int, str]): identity of the item
             dataset_id (Union[int, str]): identity of the dataset
-            area (str): area where the text was found
+            collection (str): collection where the text was found
             snippet (str): snippet of text where the search text was found
     """
 
     id: Union[int, str]
     dataset_id: Union[int, str]
-    area: str
+    collection: str
     snippet: str
 
 
@@ -53,4 +52,7 @@ class SearchOut(BaseModelOut):
             results (List[SearchResultItem]): list of search result items
     """
 
-    results: List[SearchResultItem]
+    total: int = 0
+    page: int = 1
+    limit: int = 10
+    results: List[SearchResultItem] = []

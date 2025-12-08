@@ -100,3 +100,16 @@ class ActivityRouter:
         update_response.links = get_links(router)
 
         return update_response
+    
+    @router.post("/activities/{search_text}", tags=["activities"], response_model=ActivitiesOut)
+    async def search_activities(self, response: Response, search_text: str, dataset_id: Union[int, str]):
+        """
+        Search activities in dataset by text
+        """
+
+        search_response = self.activity_service.search_activities_in_dataset(dataset_id, search_text)
+
+        # add links from hateoas
+        search_response.links = get_links(router)
+
+        return search_response
