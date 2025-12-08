@@ -66,3 +66,17 @@ class ActivityService:
             Result of request as activity object
         """
         raise Exception("Reference to an abstract class.")
+
+    def search_activities_in_dataset(self, dataset_id: Union[int, str], text: str, limit: int = 10, offset: int = 0):
+        """
+        Search activities in given datasets
+
+        Args:
+            dataset_id (Union[int, str]): identity of dataset
+            text (str): text to search for
+            limit (int): limit number of results
+            offset (int): offset of results
+        Returns:
+            Result of request as list of activity objects
+        """
+        raise Exception("Reference to an abstract class.")
